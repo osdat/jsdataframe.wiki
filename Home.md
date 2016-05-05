@@ -12,7 +12,7 @@ in jsdataframe quite familiar.
 
 This library should be considered alpha at this point.  Initial emphasis
 has been focused on correctness and convenience rather than performance.
-Method marked "TODO" in the documentation are currently unimplemented ideas.
+Methods marked "TODO" in the [[API Reference]] are currently unimplemented ideas.
 
 ## Installation
 
