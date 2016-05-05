@@ -157,6 +157,7 @@ not equal to 1.
 
 This section contains types that support flexible selection within vectors
 and data frames.  Selectors are used in 3 different contexts:
+
 1. Standard element/row indexing
   * applies to the selector in `vector.s` and `vector.sMod` and the row selector
   in `df.s` and `df.sMod`
