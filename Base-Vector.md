@@ -1,6 +1,8 @@
 
 # Base Vector
 
+This section describes methods that are available for vectors of all dtypes (except for "object" dtype in some cases mentioned explicitly below).
+
 vector.**dtype**
 * The dtype of this vector
 * *Do not modify*
