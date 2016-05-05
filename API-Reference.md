@@ -83,7 +83,7 @@ vector.**ex**() -
 jd.**ex**(*selector*) -
   create an exclusion based on the *selector*
 
-#### [[Conversion|General Functions#conversion]]
+#### Conversion
 
 jd.**deserialize**()  TODO
 
