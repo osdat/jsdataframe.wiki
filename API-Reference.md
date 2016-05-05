@@ -35,7 +35,7 @@ jd.**repEach**(*values*, *times*) -
 jd.**repNa**(*times*, *dtype*) -
   create a vector of a given dtype filled with missing values
 
-#### Data Frame Creation
+#### DataFrame Creation
 
 jd.**df**(*columns*, [*colNames*]) -
   create a data frame with the given columns and column names
