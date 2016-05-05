@@ -1,6 +1,6 @@
-[[Home]]
+###[[Home]]
 
-[[API Reference]]
+###[[API Reference]]
 * [[General Functions]]
 * [[Base Vector]]
 * [[Number Vector]]
