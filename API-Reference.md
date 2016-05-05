@@ -10,9 +10,9 @@ Overview Sections:
 * [Date Vector](#date-vector)
 * [Data Frame](#data-frame)
 
-## <a name="general-functions"></a>General Functions
+## <a name="general-functions"></a>[[General Functions]]
 
-#### Vector Creation
+#### [[Vector Creation|General Functions#vector-creation]]
 
 jd.**vector**(*array*, [*dtype*], [*copyArray*]) -
   create a new vector using the given array
@@ -35,7 +35,7 @@ jd.**repEach**(*values*, *times*) -
 jd.**repNa**(*times*, *dtype*) -
   create a vector of a given dtype filled with missing values
 
-#### DataFrame Creation
+#### [[DataFrame Creation|General Functions#dataframe-creation]]
 
 jd.**df**(*columns*, [*colNames*]) -
   create a data frame with the given columns and column names
@@ -49,7 +49,7 @@ jd.**dfFromMatrix**(*matrix*, [*colNames*]) -
 jd.**dfFromMatrixWithHeader**(*matrix*) -
   variation of `jd.dfFromMatrix` that treats the first row of the matrix as a column header
 
-#### Concatenation
+#### [[Concatenation|General Functions#concatenation]]
 
 jd.**vCat**(...*args*) -
   concatenate vectors, arrays, and/or scalars into a single vector
@@ -63,7 +63,7 @@ jd.**rowCat**(...*args*) -
 jd.**strCat**(...*args*) -
   element-wise string concatenation of vectors, arrays, and/or scalars
 
-#### Selection Support
+#### [[Selection Support|General Functions#selection-support]]
 
 jd.**rng**(*start*, [*stop*], [*includeStop*]) -
   create a range of values to index by
@@ -83,11 +83,11 @@ vector.**ex**() -
 jd.**ex**(*selector*) -
   create an exclusion based on the *selector*
 
-#### Conversion
+#### [[Conversion|General Functions#conversion]]
 
 jd.**deserialize**()  TODO
 
-#### Printing
+#### [[Printing|General Functions#printing]]
 
 jd.**printingOpts** -
   object storing configuration options for printing vectors and data frames
@@ -120,7 +120,7 @@ df.**printToString**([*maxLines*]) -
   return a string containing what would be printed by df.p
 
 
-## <a name="base-vector"></a>Base Vector
+## <a name="base-vector"></a>[[Base Vector]]
 
 vector.**dtype** -
   the dtype of this vector (read only)
@@ -131,7 +131,7 @@ vector.**values** -
 vector.**size()** -
   return the number of elements in the vector
 
-#### Conversion
+#### [[Conversion|Base Vector#conversion]]
 
 vector.**toArray**() -
   return an Array copy of the vector's contents
@@ -141,7 +141,7 @@ vector.**toDtype**(*dtype*) -
 
 vector.**serialize**()  TODO
 
-#### Missing Values
+#### [[Missing Values|Base Vector#missing-values]]
 
 vector.**isNa**() -
   return a boolean vector that's true for every missing element
@@ -155,7 +155,7 @@ vector.**replaceNa**(*value*) -
 vector.**fillNa**()  TODO
 
 
-#### Subset Selection / Modification
+#### [[Subset Selection / Modification|Base Vector#subset-select-mod]]
 
 vector.**s**(*selector*) -
   return a vector subset
@@ -181,7 +181,7 @@ vector.**ifElse**(*cond*, *other*) -
 vector.**ex**() -
   turn a vector into an exclusion for opposite selection
 
-#### Array.prototype Adaptations
+#### [[Array.prototype Adaptations|Base Vector#array-proto-adaptations]]
 
 vector.**map**(*callback*, [*thisArg*]) -
   return a vector with the results of applying the callback to each element
@@ -211,7 +211,7 @@ vector.**combine**(...*vargs*, *func*) -
   return a vector resulting from applying func to zipped elements of multiple vectors
 
 
-#### Comparison
+#### [[Comparison|Base Vector#comparison]]
 
 vector.**eq**(*other*) -
   element-wise equality
@@ -237,7 +237,7 @@ vector.**between**(*lower*, *upper*, [*inclusive*]) TODO
 vector.**equals**(*other*, [*tolerance*]) -
   return true (scalar) if all elements are equal up to numerical tolerance
 
-#### Order-based
+#### [[Order-based|Base Vector#order-based]]
 
 vector.**min**([*skipNa*]) -
   return the element with minimum value
@@ -268,7 +268,7 @@ vector.**clip**(*lower*, *upper*) -
 
 vector.**rank**()   TODO
 
-#### Membership
+#### [[Membership|Base Vector#membership]]
 
 vector.**contains**(*value*) -
   return a boolean (scalar) indicating whether this vector contains *value*
@@ -299,9 +299,9 @@ vector.**describe**()  TODO
 TODO
 
 
-## <a name="number-vector"></a>Number Vector
+## <a name="number-vector"></a>[[Number Vector]]
 
-#### Operators
+#### [[Operators|Number Vector#operators]]
 
 numVec.**add**(*other*) -
   element-wise addition
@@ -321,7 +321,7 @@ numVec.**mod**(*other*) -
 numVec.**pow**(*other*) -
   element-wise power
 
-#### Unary Functions
+#### [[Unary Functions|Number Vector#unary-functions]]
 
 numVec.**abs**() -
   element-wise absolute value
@@ -373,7 +373,7 @@ numVec.**cut**()  TODO
 
 numVec.**qcut**() TODO
 
-#### Aggregation
+#### [[Aggregation|Number Vector#aggregation]]
 
 numVec.**sum**([*skipNa*]) -
   return the sum of elements
@@ -397,7 +397,7 @@ numVec.**median**() TODO
 numVec.**quantile**() TODO
 
 
-## <a name="boolean-vector"></a>Boolean Vector
+## <a name="boolean-vector"></a>[[Boolean Vector]]
 
 boolVec.**and**(*other*) -
   element-wise boolean "and"
@@ -424,7 +424,7 @@ boolVec.**which**() -
   return the integer indices of the true elements
 
 
-## <a name="string-vector"></a>String Vector
+## <a name="string-vector"></a>[[String Vector]]
 
 strVec.**nChar**() -
   return the number of characters in each string element
@@ -494,9 +494,9 @@ ordering, and membership operations work as expected, comparing underlying
 milliseconds since UNIX epoch instead of shallow object comparison.
 
 
-## <a name="data-frame"></a>DataFrame
+## <a name="data-frame"></a>[[DataFrame]]
 
-#### Preliminaries
+#### [[Preliminaries|DataFrame#preliminaries]]
 
 df.**allDtype** -
   the overall dtype of this data frame if it's the same for all columns; null otherwise (read only)
@@ -521,7 +521,7 @@ df.**equals**(*other*, [*tolerance*]) -
 
 df.**describe**() TODO
 
-#### Conversion
+#### [[Conversion|DataFrame#conversion]]
 
 df.**toObjArray**() -
   return an array of objects representing each row of the data frame
@@ -531,7 +531,7 @@ df.**toMatrix**([*includeHeader*]) -
 
 df.**serialize**()  TODO
 
-#### Column Names
+#### [[Column Names|DataFrame#column-names]]
 
 df.**names**() -
   return the column names of this data frame
@@ -544,7 +544,7 @@ df.**rename**(*nameMap*)  TODO
 df.**resetNames**() -
   return a new data frame with all column names reset
 
-#### Missing Values
+#### [[Missing Values|DataFrame#missing-values]]
 
 df.**isNa**() -
   return a boolean data frame indicating which elements are missing
@@ -554,7 +554,7 @@ df.**dropNa**() -
 
 df.**fillNa**() TODO
 
-#### Subset Selection / Modification
+#### [[Subset Selection / Modification|DataFrame#subset-select-mod]]
 
 df.**s**(*rowSelect*, [*colSelect*]) -
   return the subset selected by the given row and/or column selectors
@@ -590,7 +590,7 @@ df.**tail**([*n*]) -
 
 df.**ifElse**(*cond*, *other*)  TODO
 
-#### Column / Row Iteration
+#### [[Column / Row Iteration|DataFrame#column-row-iteration]]
 
 df.**mapCols**([*colSelect*], *func*) -
   return a data frame resulting from applying *func* to each column
@@ -615,7 +615,7 @@ df.**transform**(*func*)  TODO
 
 df.**evalWith**(*func*)   TODO
 
-#### Row Uniqueness
+#### [[Row Uniqueness|DataFrame#row-uniqueness]]
 
 df.**unique**() -
   return a new data frame containing only unique rows
@@ -626,14 +626,14 @@ df.**nUnique**() -
 df.**duplicated**([*keep*]) -
   return a boolean vector indicating which rows are duplicates
 
-#### Grouping
+#### [[Grouping|DataFrame#grouping]]
 
 df.**groupBy**()  TODO
 
 df.**groupApply**(*colSelect*, *func*, [*colNames*]) -
   group by the selected columns and apply *func* to each group
 
-#### Reshaping and Sorting
+#### [[Reshaping and Sorting|DataFrame#reshaping-and-sorting]]
 
 df.**transpose**([*preservedColName*], [*headerSelector*]) -
   return the result of transposing rows and columns
@@ -645,7 +645,7 @@ df.**melt**()  TODO
 
 df.**pivot**()  TODO
 
-#### Joins
+#### [[Joins|DataFrame#joins]]
 
 df.**join**(*other*, *how*, [*opts*]) -
   join this data frame with *other*
