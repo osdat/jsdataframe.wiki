@@ -565,4 +565,41 @@ involving columns is preferred over rows.  For example, `df.mapCols` and
 `df.updateCols` are great general-purpose summarization/modification methods
 that return their results as data frames, unlike their "mapRow" counterparts.
 
-See the [[API Reference]] for more details about each function.
+#### Tips
+
+Much of this library was inspired by the
+[Learn JS Data](http://learnjsdata.com/)
+guide, which demonstrates how to use [D3](https://d3js.org/) and
+[lodash](https://lodash.com/) for data munging in JavaScript.
+The functionality in jsdataframe is meant to make a lot of this easier,
+but the following 2 topics from *Learn Js Data* are not currently in scope:
+
+* [Reading in Data](http://learnjsdata.com/read_data.html)
+
+  The recommendation here is to use
+  [D3 CSV functionality](https://github.com/mbostock/d3/wiki/CSV#parse)
+  to parse CSV files.  After parsing via `d3.csv.parse`, you can easily
+  transform the data to a data frame via `jd.dfFromObjArray`.
+  Alternatively, you can use `d3.csv.parseRows` to return a "matrix"
+  that can be converted to a data frame via `jd.dfFromMatrixWithHeader` or
+  `jd.dfFromMatrix` while preserving column order.
+
+* [Working with Time](http://learnjsdata.com/time.html)
+
+  D3 has some nice
+  [time and interval functionality](https://github.com/mbostock/d3/wiki/Time).
+  Another popular option is [Moment.js](http://momentjs.com/).
+  Once you've converted elements into valid JavaScript Dates, a
+  jsdataframe vector with "date" dtype can be used for comparison,
+  sorting, and membership operations as expected.
+
+If you're looking to perform "vectorized" operations that jsdataframe
+hasn't defined specialized functions for, you can always use the
+[Array.prototype adaptations](https://github.com/osdat/jsdataframe/wiki/Base-Vector#array-proto-adaptations)
+for general functionality like `vector.map`, `vector.reduce`,
+`vector.filter`, etc.  These work like the Array versions, but for the
+case of `vector.map` you get back a vector rather than an array.
+The `vector.combine` method is also helpful for executing custom
+binary operations (or even higher-arity operations).
+
+See the [[API Reference]] for more details about every function.
