@@ -61,7 +61,11 @@ resulting matrix
 * The returned array and all of its row array elements can be modified
 without affecting the original data frame
 
-df.**serialize**()  TODO
+df.**pack**()
+* Returns an object representation of this data frame that can be safely
+serialized to JSON.  The details of the representation should not be
+depended on.  Use `jd.unpack` to recreate the data frame.
+
 
 ## <a name="column-names"></a>Column Names
 
@@ -170,7 +174,15 @@ Negative values of *i* indicate an offset from the end of the data frame,
 with -1 representing the last row.
 * *j* - has the same specification as *colSelect* in `df.c`
 
-df.**locAt**(*cols*, *rowVal*, *j*)  TODO
+df.**locAt**(*lookupCols*, *lookupKey*, *colSelect*)
+* Returns a single element retrieved via key lookup.  Currently
+*lookupCols* must refer to a single column, with *lookupKey* as the
+scalar lookup value.  The first occurrence of the lookup key in the
+lookup column determines the row.  Accordingly, this method can currently be
+thought of as shorthand for:
+<code>df.at(df.c(lookupCols).indexOf(lookupKey),&nbsp;colSelect)</code>
+except for the fact that this method will throw an error if lookup fails.
+* *colSelect* - has the same specification as *colSelect* in `df.c`
 
 df.**head**([*n*])
 * Returns a data frame of the first *n* rows
@@ -247,6 +259,11 @@ data frames containing columns all of the same dtype.
 [Array.prototype.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
 * *thisArg* - passed as the second argument to
 [Array.prototype.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
+
+df.**mapRowDfs**(*func*, [*thisArg*])
+* Returns the array result of applying *func* to each row data frame
+* Follows the same logic as `df.mapRowObjects`, except each row will be
+represented as a 1-row data frame when passed to *func*.
 
 ## "Column Map" Shorthand
 
@@ -348,9 +365,37 @@ also be thrown if any of the selected sort columns have "object" dtype.
 booleans representing the sort order for each sort column.  In the
 array/vector case, the length must match the number of selected columns.
 
-df.**melt**()  TODO
+df.**melt**(*idVars*, [*varName*], [*valueName*])
+* "Unpivots" a data frame from wide format to long format using the specified
+*idVars* as the identifier columns.  All columns not included in *idVars*
+will be considered value variables to unpivot.
+* *idVars* - can use boolean indexing, integer indexing, ByDtype indexing,
+or column name lookup.  Uses the same selector logic as *colSelect* in
+`df.sMod`.
+* *varName* - a string representing the column name to use for the
+resulting "variable" column.  Defaults to "variable".
+* *valueName* - a string representing the column name to use for the
+resulting "value" column.  Defaults to "value".
 
-df.**pivot**()  TODO
+df.**pivot**(*pivotCol*, *valueCol*, [*opts*])
+* Pivots a data frame based on a "column pivot" column and a "value" column.
+This can be used to effectively reverse a "melt" operation.  An optional
+subset of variables can be selected as *idVars*, and an *aggFunc* can
+also be specified to perform aggregation when required.
+* *pivotCol* - represents the single column to pivot by, specified in the same
+possible ways as *colSelect* in `df.c`.  The values in this
+column will end up being the columns in the pivot result.
+* *valueCol* - represents the single column to use for populating values in
+the result, specified in the same possible ways as *colSelect* in `df.c`.
+* *opts* - an optional object with the following allowable properties:
+  * *idVars* - a subset of variables to keep as id variables (for the rows),
+  specified in the same way as `df.melt`.  By default, all columns other
+  than *pivotCol* and *valueCol* are kept.
+  * *aggFunc* - a function used to aggregate values.  It should accept a
+  vector of one or more values and return a scalar result.  When unspecified,
+  every resulting pivot cell is expected to correspond to no more than one
+  value, or else an error will be thrown.
+  * *fillValue* - an optional value to replace missing values with
 
 ## <a name="joins"></a>Joins
 

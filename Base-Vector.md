@@ -24,7 +24,10 @@ vector.**toDtype**(*dtype*)
 requested *dtype* is the same as the vector's current dtype, this vector is
 simply returned as is.
 
-vector.**serialize**()
+vector.**pack**()
+* Returns an object representation of this vector that can be safely
+serialized to JSON.  The details of the representation should not be
+depended on.  Use `jd.unpack` to recreate the vector.
 
 ## <a name="missing-values"></a>Missing Values
 
@@ -124,6 +127,12 @@ vector.**findIndex**(*callback*, [*thisArg*])
 * Wrapper for
 [Array.prototype.findIndex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex),
 which will be polyfilled if not found
+
+vector.**indexOf**(*searchElement*)
+* Optimized alternative to
+[Array.prototype.indexOf](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf)
+that uses hash-based lookup for all dtypes other than "object".  For "object"
+dtype, this method just wraps Array.prototype.indexOf
 
 vector.**sort**([*compareFunction*])
 * Return a new vector with the result of sorting this vector.
@@ -351,13 +360,36 @@ on the value of *keep*
   * false (boolean): marks all duplicates as true
 * Throws an error if this vector has "object" dtype
 
-vector.**intersect**(*other*) TODO
-
 vector.**replace**()  TODO
 
 vector.**describe**()  TODO
 
+## <a name="set-operations"></a>Set Operations
+
+vector.**union**(*other*)
+* Returns the union of this vector and *other*.  Duplicate entries are dropped.
+* Throws an error if this vector has "object" dtype
+* *other* - can be a vector, array, or scalar.  If not a vector, the dtype
+will be inferred.  If the resulting dtype of *other* differs from this vector,
+an error will be thrown.
+
+vector.**intersect**(*other*)
+* Returns the intersection of this vector and *other*.
+Duplicate entries are dropped.
+* Throws an error if this vector has "object" dtype
+* *other* - can be a vector, array, or scalar.  If not a vector, the dtype
+will be inferred.  If the resulting dtype of *other* differs from this vector,
+an error will be thrown.
+
+vector.**setdiff**(*other*)
+* Returns the set difference between this vector and *other*.
+The result is a vector of all elements that aren't in *other*, with
+duplicate entries dropped.
+* Throws an error if this vector has "object" dtype
+* *other* - can be a vector, array, or scalar.  If not a vector, the dtype
+will be inferred.  If the resulting dtype of *other* differs from this vector,
+an error will be thrown.
+
 ## Index Caches
 
 TODO
-

@@ -10,6 +10,9 @@ Overview Sections:
 * [Date Vector](#date-vector)
 * [Data Frame](#data-frame)
 
+The documentation below provides a summary of the entire jsdataframe API.
+Click any of the headings below to see more detailed descriptions.
+
 ## <a name="general-functions"></a>[[General Functions]]
 
 #### [[Vector Creation|General Functions#vector-creation]]
@@ -49,6 +52,11 @@ jd.**dfFromMatrix**(*matrix*, [*colNames*]) -
 jd.**dfFromMatrixWithHeader**(*matrix*) -
   variation of `jd.dfFromMatrix` that treats the first row of the matrix as a column header
 
+#### [[Conversion|General Functions#conversion]]
+
+jd.**unpack**(*obj*) -
+  unpack a "packed" jsdataframe object to finish deserialization
+
 #### [[Concatenation|General Functions#concatenation]]
 
 jd.**vCat**(...*args*) -
@@ -82,10 +90,6 @@ vector.**ex**() -
 
 jd.**ex**(*selector*) -
   create an exclusion based on the *selector*
-
-#### Conversion
-
-jd.**deserialize**()  TODO
 
 #### [[Printing|General Functions#printing]]
 
@@ -139,7 +143,9 @@ vector.**toArray**() -
 vector.**toDtype**(*dtype*) -
   return a new vector with all values coerced to the given dtype
 
-vector.**serialize**()  TODO
+vector.**pack**() -
+  return an object representation of this vector that can be safely
+  serialized to JSON
 
 #### [[Missing Values|Base Vector#missing-values]]
 
@@ -194,6 +200,9 @@ vector.**reduceRight**(*callback*, [*initialValue*]) -
 
 vector.**findIndex**(*callback*, [*thisArg*]) -
   wrapper for Array.prototype.findIndex
+
+vector.**indexOf**(*searchElement*) -
+  optimized alternative to Array.prototype.indexOf
 
 vector.**sort**([*compareFunction*]) -
   return a new vector with the result of sorting this vector
@@ -288,11 +297,20 @@ vector.**nUnique**() -
 vector.**duplicated**([*keep*]) -
   return a boolean vector indicating which elements are duplicates
 
-vector.**intersect**(*other*) TODO
-
 vector.**replace**()  TODO
 
 vector.**describe**()  TODO
+
+#### [[Set Operations|Base Vector#set-operations]]
+
+vector.**union**(*other*) -
+  return the union of this vector and *other*
+
+vector.**intersect**(*other*) -
+  return the intersection of this vector and *other*
+
+vector.**setdiff**(*other*) -
+  return the set difference between this vector and *other*
 
 #### Index Caches
 
@@ -529,7 +547,9 @@ df.**toObjArray**() -
 df.**toMatrix**([*includeHeader*]) -
   return a matrix (i.e. an array of row arrays) representing the data frame
 
-df.**serialize**()  TODO
+df.**pack**() -
+  return an object representation of this data frame that can be safely
+  serialized to JSON
 
 #### [[Column Names|DataFrame#column-names]]
 
@@ -580,7 +600,8 @@ df.**insertCol**(*colName*, *colValue*, [*index*]) -
 df.**at**(*i*, *j*) -
   return the element at row *i* and column *j*
 
-df.**locAt**(*cols*, *rowVal*, *j*) TODO
+df.**locAt**(*lookupCols*, *lookupKey*, *colSelect*) -
+  return a single element via key lookup
 
 df.**head**([*n*]) -
   return a data frame of the first *n* rows
@@ -606,6 +627,9 @@ df.**mapRowArrays**(*func*, [*thisArg*]) -
 
 df.**mapRowVectors**(*func*, [*thisArg*]) -
   return the array result of applying *func* to each row vector
+
+df.**mapRowDfs**(*func*, [*thisArg*]) -
+  return the array result of applying *func* to each row data frame
 
 #### "Column Map" Shorthand
 
@@ -641,9 +665,11 @@ df.**transpose**([*preservedColName*], [*headerSelector*]) -
 df.**sort**(*colSelect*, [*ascending*]) -
   return the result of sorting this data frame using the selected columns
 
-df.**melt**()  TODO
+df.**melt**(*idVars*, [*varName*], [*valueName*]) -
+  "unpivot" a data frame from wide format to long format
 
-df.**pivot**()  TODO
+df.**pivot**(*pivotCol*, *valueCol*, [*opts*]) -
+  pivot a data frame based on a "column pivot" column and a "value" column
 
 #### [[Joins|DataFrame#joins]]
 

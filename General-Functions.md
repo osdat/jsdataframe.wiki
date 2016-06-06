@@ -105,6 +105,13 @@ jd.**dfFromMatrixWithHeader**(*matrix*)
 * Creates a data frame from a matrix just like `jd.dfFromMatrix`, except
 the first row of *matrix* is treated as the header of column names
 
+## <a name="conversion"></a>Conversion
+
+jd.**unpack**(*obj*)
+* Unpacks a "packed" jsdataframe vector or data frame to finish deserialization.
+This function reverses the result of calling `vector.pack` or `df.pack`
+and returns the vector or data frame, respectively.
+
 ## <a name="concatenation"></a>Concatenation
 
 The concatenation methods below accept a variable number of arguments,
@@ -243,10 +250,6 @@ jd.**ex**(*selector*)
 already have an `ex()` method that serves the same purpose, but this
 function can wrap a *selector* that's a scalar or array as well.
 
-## <a name="conversion"></a>Conversion
-
-jd.**deserialize**()  TODO
-
 ## <a name="printing"></a>Printing
 
 jd.**printingOpts**
@@ -287,4 +290,3 @@ maximum number of rows to print of the data frame
 
 df.**printToString**([*maxLines*]) -
 * Returns a string containing what would be printed by `df.p`
-

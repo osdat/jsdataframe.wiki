@@ -481,8 +481,46 @@ DataFrame[nRow:6, nCol:4, allDtype:null]
 5:  c   25  3  charlie
 */
 
+// Use "melt" and "pivot" to reshape data
+var df4 = jd.dfFromMatrixWithHeader([
+  ['year', 'Q1', 'Q2', 'Q3', 'Q4'],
+  [ 2010 ,  10 ,  12 ,  15 ,  18 ],
+  [ 2011 ,  21 ,  23 ,  26 ,  28 ],
+  [ 2012 ,  30 ,  33 ,  36 ,  39 ],
+]);
+var df5 = df4.melt('year').sort('year');
+df5.p(20);
+/*
+DataFrame[nRow:12, nCol:3, allDtype:null]
+     year  variable  value
+ 0:  2010        Q1     10
+ 1:  2010        Q2     12
+ 2:  2010        Q3     15
+ 3:  2010        Q4     18
+ 4:  2011        Q1     21
+ 5:  2011        Q2     23
+ 6:  2011        Q3     26
+ 7:  2011        Q4     28
+ 8:  2012        Q1     30
+ 9:  2012        Q2     33
+10:  2012        Q3     36
+11:  2012        Q4     39
+*/
+df5.pivot('variable', 'value').p();
+/*
+DataFrame[nRow:3, nCol:5, allDtype:number]
+    year  Q1  Q2  Q3  Q4
+0:  2010  10  12  15  18
+1:  2011  21  23  26  28
+2:  2012  30  33  36  39
+*/
+
 // You can use "toObjArray" or "toMatrix" to "export" data frame contents
 df1.toObjArray()[0];    // { A: "a", B: 0, C: 1 }
+
+// Also check out "pack" and "unpack" for JSON serialization
+var jsonStr = JSON.stringify(df1.pack());
+jd.unpack(JSON.parse(jsonStr)).equals(df1);   // true
 ```
 
 This just scratches the surface.  The [[API reference]] provides more detail
@@ -567,7 +605,7 @@ that return their results as data frames, unlike their "mapRow" counterparts.
 
 #### Tips
 
-Much of this library was inspired by the
+Much of this library was inspired by the helpful
 [Learn JS Data](http://learnjsdata.com/)
 guide, which demonstrates how to use [D3](https://d3js.org/) and
 [lodash](https://lodash.com/) for data munging in JavaScript.
@@ -583,6 +621,11 @@ but the following 2 topics from *Learn Js Data* are not currently in scope:
   Alternatively, you can use `d3.csv.parseRows` to return a "matrix"
   that can be converted to a data frame via `jd.dfFromMatrixWithHeader` or
   `jd.dfFromMatrix` while preserving column order.
+
+  Jsdataframe version 0.2.0 also adds support for JSON serialization through
+  `vector.pack`, `df.pack`, and `jd.unpack`.  We hope to publish some
+  R and Python code in the future to convert to and from data frames in R
+  or Python Pandas through JSON.
 
 * [Working with Time](http://learnjsdata.com/time.html)
 
